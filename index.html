@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網頁程式作品集 | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= 1. 全域變數與基礎設定 ================= */
+    :root {
+      --bg-dark: #070812;
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff007f;
+      --neon-purple: #8a2be2;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f0f4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1.25rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= 2. 賽博龐克背景與毛玻璃光暈 ================= */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 243, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      opacity: 0.55;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--neon-cyan);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--neon-pink);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: var(--neon-purple);
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 16s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.12); }
+    }
+
+    /* ================= 3. 主容器（毛玻璃卡片） ================= */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      background: rgba(13, 16, 33, 0.55);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem 2.25rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 20px rgba(0, 243, 255, 0.08);
+    }
+
+    /* ================= 4. 畫面正中央：大頭貼與名字 ================= */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+      box-shadow:
+        0 0 20px rgba(0, 243, 255, 0.5),
+        0 0 35px rgba(255, 0, 127, 0.35);
+      margin-bottom: 1.2rem;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .avatar-ring:hover {
+      transform: scale(1.06) rotate(4deg);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #161b33;
+      display: block;
+    }
+
+    .name {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
+    }
+
+    .subtitle {
+      font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+      font-size: 0.9rem;
+      color: var(--neon-cyan);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ================= 5. 16 個按鈕響應式網格 ================= */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.15rem 1.25rem;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      clip-path: polygon(
+        0 0,
+        calc(100% - 14px) 0,
+        100% 14px,
+        100% 100%,
+        14px 100%,
+        0 calc(100% - 14px)
+      );
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .nav-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-left: 3px solid var(--neon-cyan);
+      opacity: 0.45;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 243, 255, 0.35),
+        rgba(255, 0, 127, 0.25),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn-week {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      letter-spacing: 1.5px;
+      margin-bottom: 0.35rem;
+      transition: color 0.3s ease;
+    }
+
+    .btn-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    /* ================= 6. Hover 懸停動畫 ================= */
+    .nav-btn:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: rgba(0, 243, 255, 0.12);
+      box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+
+    .nav-btn:hover::before {
+      border-left-width: 5px;
+      border-left-color: var(--neon-pink);
+      opacity: 1;
+    }
+
+    .nav-btn:hover::after {
+      left: 150%;
+    }
+
+    .nav-btn:hover .btn-week {
+      color: #ff66b3;
+    }
+
+    .nav-btn:hover .btn-title {
+      color: #ffffff;
+      animation: cyberGlitch 0.35s ease forwards;
+      text-shadow:
+        -2px 0 var(--neon-pink),
+        2px 0 var(--neon-cyan);
+    }
+
+    .nav-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    @keyframes cyberGlitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, 0); }
+      100% { transform: translate(2px, 0); }
+    }
+
+    /* ================= 7. 手機版 RWD 響應式調整 ================= */
+    @media (max-width: 600px) {
+      body {
+        padding: 1.5rem 0.9rem;
+      }
+
+      .container {
+        padding: 2rem 1.15rem;
+        border-radius: 18px;
+      }
+
+      .avatar-ring {
+        width: 100px;
+        height: 100px;
+      }
+
+      .name {
+        font-size: 1.5rem;
+      }
+
+      /* 手機版 2 欄並排；若想改單欄可改為 grid-template-columns: 1fr; */
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .nav-btn {
+        padding: 0.95rem 0.85rem;
+      }
+
+      .btn-title {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="container">
+    <!-- 畫面正中央：大頭貼與名字 -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <img
+          class="avatar"
+          src="https://i.postimg.cc/J7QkKkm0/IMG-8933.jpg"
+          alt="個人大頭貼"
+        />
+      </div>
+      <h1 class="name">江崧睿</h1>
+      <p class="subtitle">Web Programming Portfolio</p>
+    </header>
+
+    <!-- 下方 16 個按鈕 -->
+    <nav class="menu-grid" aria-label="每週作品選單">
+
+      <!-- 按鈕 1 -->
+      <a href="w1/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 01</span>
+        <span class="btn-title">Week 1 - 數位名片</span>
+      </a>
+
+      <!-- 按鈕 2 -->
+      <a href="w2/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 02</span>
+        <span class="btn-title">Week 2 - 敬請期待</span>
+      </a>
+
+      <!-- 按鈕 3 ~ 16 預留區（日後直接修改 btn-title 內的文字即可） -->
+      <a href="w3/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 03</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w4/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 04</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w5/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 05</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w6/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 06</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w7/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 07</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w8/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 08</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w9/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 09</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w10/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 10</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w11/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 11</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w12/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 12</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w13/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 13</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w14/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 14</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w15/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 15</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+      <a href="w16/index.html" class="nav-btn">
+        <span class="btn-week">WEEK 16</span>
+        <span class="btn-title">敬請期待</span>
+      </a>
+
+    </nav>
+  </main>
+
+</body>
+</html>
